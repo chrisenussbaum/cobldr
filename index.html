@@ -34,6 +34,8 @@
       --muted: #5b6170;
       --border: #e3e5ea;
       --accent: #6d35c9;
+      --block-coral: #ef5b5b;
+      --block-blue: #3b6fe0;
       --accent-hover: #5a28ad;
       --accent-text: #ffffff;
       --success: #15803d;
@@ -54,6 +56,8 @@
         --muted: #9aa1ae;
         --border: #2a2f3a;
         --accent: #8452e0;
+        --block-coral: #f27474;
+        --block-blue: #5b8af0;
         --accent-hover: #9466ec;
         --success: #4ade80;
         --error: #f87171;
@@ -198,8 +202,13 @@
     .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
     @media (min-width: 640px) { .steps { grid-template-columns: repeat(3, 1fr); } }
     .step { display: grid; align-content: start; gap: 0.75rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; }
-    .step .ic { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; background: var(--chip); color: var(--text); }
-    .step .ic svg { width: 1.125rem; height: 1.125rem; }
+    /* The block motif (docs/brand.md in cobldr-app): one person's problem, someone joining, one team. */
+    .step .row { display: flex; align-items: center; justify-content: space-between; }
+    .blocks { display: inline-flex; gap: 0.25rem; }
+    .blocks i { width: 1.5rem; height: 1.5rem; border-radius: 5px; }
+    .blocks .coral { background: var(--block-coral); }
+    .blocks .blue { background: var(--block-blue); }
+    .blocks .purple { background: var(--accent); }
     .step .n { font-size: 0.75rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
     .step h3 { margin: 0; font-size: 1rem; letter-spacing: -0.01em; }
     .step p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
@@ -372,17 +381,17 @@
       <h2 id="how-it-works">Teams that form around a problem stick together.</h2>
       <ol class="steps">
         <li class="step">
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="n">01</span></div>
+          <div class="row"><span class="blocks" aria-hidden="true"><i class="coral"></i></span><span class="n">01</span></div>
           <h3>Founders post the problem</h3>
           <p>Describe what you're solving, how far along it is, and the roles you need. Problem first, pitch second.</p>
         </li>
         <li class="step">
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5"/></svg></span><span class="n">02</span></div>
+          <div class="row"><span class="blocks" aria-hidden="true"><i class="coral"></i><i class="blue"></i></span><span class="n">02</span></div>
           <h3>Builders say why it matters</h3>
           <p>Instead of a resume, builders ask to join by explaining why this problem matters to them.</p>
         </li>
         <li class="step">
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><span class="n">03</span></div>
+          <div class="row"><span class="blocks" aria-hidden="true"><i class="purple"></i></span><span class="n">03</span></div>
           <h3>Accept, and we introduce you</h3>
           <p>When a founder accepts, CoBldr emails you both so the conversation starts right away.</p>
         </li>
