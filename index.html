@@ -25,7 +25,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fafafa;
@@ -33,17 +33,17 @@
       --text: #0f1115;
       --muted: #5b6170;
       --border: #e3e5ea;
-      --accent: #5b47db;
-      --accent-hover: #4a37c0;
+      --accent: #6d35c9;
+      --accent-hover: #5a28ad;
       --accent-text: #ffffff;
       --success: #15803d;
       --error: #b91c1c;
-      --glow: rgba(91, 71, 219, 0.14);
-      --link: #5b47db;
+      --glow: rgba(109, 53, 201, 0.14);
+      --link: #6d35c9;
       --chip: #f1f1f3;
       --chip-text: #18181b;
-      --tint: #f5f3ff;
-      --tint-text: #4a37c0;
+      --tint: #f1eafb;
+      --tint-text: #5a28ad;
       --shadow: rgba(15, 17, 21, 0.08);
     }
     @media (prefers-color-scheme: dark) {
@@ -53,21 +53,23 @@
         --text: #f3f4f6;
         --muted: #9aa1ae;
         --border: #2a2f3a;
-        --accent: #6d5ce8;
-        --accent-hover: #7c6cf0;
+        --accent: #8452e0;
+        --accent-hover: #9466ec;
         --success: #4ade80;
         --error: #f87171;
-        --glow: rgba(109, 92, 232, 0.24);
-        --link: #a99dff;
+        --glow: rgba(132, 82, 224, 0.24);
+        --link: #c3a6ff;
         --chip: #20242d;
         --chip-text: #f3f4f6;
-        --tint: #241f45;
-        --tint-text: #c9c1ff;
+        --tint: #2a1c47;
+        --tint-text: #dccaff;
         --shadow: rgba(0, 0, 0, 0.35);
       }
     }
 
     * { box-sizing: border-box; }
+    /* Headings in CoBldr's heading face, the same as app.cobldr.com (cobldr-app docs/brand.md). */
+    h1, h2, h3 { font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif; }
     html, body { height: 100%; }
     body {
       margin: 0;
