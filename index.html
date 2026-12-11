@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CoBldr — Build with people who care about the problem</title>
-  <meta name="description" content="Founders post the problem they are solving and the people they need. Builders ask to join by saying why it matters to them. Join the CoBldr waitlist.">
+  <meta name="description" content="Founders post the problem they are solving and the people they need. Builders ask to join by saying why it matters to them. Request access to the CoBldr beta.">
   <link rel="canonical" href="https://cobldr.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cobldr.com/">
   <meta property="og:title" content="CoBldr — Build with people who care about the problem">
-  <meta property="og:description" content="Founders post the problem they are solving and the people they need. Builders ask to join by saying why it matters to them. Join the waitlist for early access.">
+  <meta property="og:description" content="Founders post the problem they are solving and the people they need. Builders ask to join by saying why it matters to them. Request access to the beta.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0f1115">
   <meta property="og:image" content="https://cobldr.com/og-image.png?v=2">
@@ -86,6 +86,14 @@
       min-height: 100vh;
     }
 
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .signin {
+      display: inline-flex; align-items: center; height: 2.25rem; padding: 0 0.9rem;
+      font-size: 0.9rem; font-weight: 500; color: var(--text); text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.6rem;
+    }
+    .signin:hover { border-color: var(--accent); }
+    .signin:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
     header, footer {
       width: 100%;
       max-width: 64rem;
@@ -238,7 +246,33 @@
       margin: -1px; padding: 0; border: 0;
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
     }
+    form[hidden] { display: none; }
     .hp { position: absolute; left: -9999px; }
+    .segments { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
+    .segments .lbl { font-size: 0.875rem; color: var(--muted); }
+    .segments label { cursor: pointer; border-radius: 999px; }
+    .segments input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .segments span.pill {
+      display: inline-flex; padding: 0.25rem 0.75rem; font-size: 0.875rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); transition: border-color 0.15s, background 0.15s;
+    }
+    .segments label:hover span.pill { border-color: var(--accent); }
+    .segments input:checked + span.pill { background: var(--tint); color: var(--tint-text); border-color: transparent; font-weight: 500; }
+    .segments input:focus-visible + span.pill { box-shadow: 0 0 0 3px var(--glow); }
+    input.note {
+      height: 2.5rem; padding: 0 1rem; font: inherit; font-size: 0.95rem; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.6rem; outline: none;
+    }
+    input.note::placeholder { color: var(--muted); }
+    input.note:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+    .thanks {
+      display: grid; justify-items: center; gap: 0.75rem; max-width: 30rem; padding: 2rem 1.5rem; text-align: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.9rem;
+    }
+    .thanks[hidden] { display: none; }
+    .thanks h2 { margin: 0; font-size: 1.125rem; }
+    .thanks p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+    .thanks .blocks .open { background: transparent; border: 2px dashed var(--border); }
     input[type="email"], textarea {
       flex: 1;
       min-width: 0;
@@ -286,13 +320,13 @@
     button:disabled { opacity: 0.7; cursor: progress; }
 
     .status {
-      min-height: 1.5rem;
-      margin: 1rem 0 0;
+      margin: 0.75rem 0 0;
       font-size: 0.95rem;
     }
     .status.success { color: var(--success); }
     .status.error { color: var(--error); }
     .fineprint {
+      text-align: center;
       margin-top: 0.5rem;
       font-size: 0.85rem;
       color: var(--muted);
@@ -320,6 +354,7 @@
       <span class="logo-mark" aria-hidden="true"></span>
       CoBldr
     </a>
+    <a class="signin" href="https://app.cobldr.com/sign-in">Sign in</a>
   </header>
 
   <main>
@@ -334,27 +369,39 @@
       </div>
       <section class="hero">
         <div>
-          <span class="badge">Waitlist open · private beta underway</span>
+          <span class="badge">Beta</span>
           <h1>Build with people who care about the problem.</h1>
-          <p class="lede">Founders post the problem they're solving and the people they need. Builders ask to join by saying why it matters to them. Accept, and CoBldr introduces you. We're letting people in from the waitlist, founders first.</p>
+          <p class="lede">Founders post the problem they're solving and the people they need. Builders ask to join by saying why it matters to them. Accept, and CoBldr introduces you.</p>
 
-          <form id="waitlist" novalidate>
-        <div>
-          <label class="question-label" for="answer">What are you trying to build, and what's stopping you? <span>(optional)</span></label>
-          <textarea id="answer" name="answer" maxlength="1000" placeholder="e.g. A budgeting app for students, but I can't find a designer to team up with."></textarea>
-        </div>
-        <div class="form-row">
-          <label class="visually-hidden" for="email">Email address</label>
-          <input id="email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
-          <button type="submit">Join the waitlist</button>
-        </div>
-        <div class="hp" aria-hidden="true">
-          <label for="website">Leave this empty</label>
-          <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
-        </div>
-      </form>
-          <p id="status" class="status" role="status" aria-live="polite"></p>
-          <p class="fineprint">No spam. We'll only email you about your invite and the launch. By joining, you agree to the <a class="inline" href="https://app.cobldr.com/privacy">Privacy Policy</a>. Already invited? <a class="inline" href="https://app.cobldr.com/sign-in">Sign in at app.cobldr.com</a></p>
+          <!-- Request access (Dec 11): the same form as app.cobldr.com. It posts to app.cobldr.com/api/request-access,
+               so requests land in Admin -> Invites for Chris to approve. -->
+          <form id="request" novalidate>
+            <div class="form-row">
+              <label class="visually-hidden" for="email">Email address</label>
+              <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              <button type="submit">Request access &rarr;</button>
+            </div>
+            <fieldset class="segments">
+              <legend class="visually-hidden">I'm a</legend>
+              <span class="lbl" aria-hidden="true">I'm a</span>
+              <label><input type="radio" name="segment" value="founder"><span class="pill">Founder</span></label>
+              <label><input type="radio" name="segment" value="builder"><span class="pill">Builder</span></label>
+              <label><input type="radio" name="segment" value="other"><span class="pill">Not sure</span></label>
+            </fieldset>
+            <label class="visually-hidden" for="note">What are you building, or want to work on? (optional)</label>
+            <input id="note" class="note" type="text" name="note" maxlength="300" placeholder="What are you building, or want to work on? (optional)">
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+          </form>
+          <div id="thanks" class="thanks" role="status" hidden>
+            <span class="blocks" aria-hidden="true"><i class="coral"></i><i class="blue"></i><i class="open"></i></span>
+            <h2 id="thanks-title">Thanks! Your request is in</h2>
+            <p id="thanks-text"></p>
+          </div>
+          <p id="status" class="status" role="alert" aria-live="polite"></p>
+          <p class="fineprint">Free, and no password. We review requests within a day. <a class="inline" href="https://app.cobldr.com/sign-in">Already a member? Sign in</a></p>
         </div>
 
       </section>
@@ -406,77 +453,59 @@
 
   <script>
     (function () {
-      // Your Google Apps Script web app URL (ends in /exec). See google-apps-script/README.md.
-      var ENDPOINT = "https://script.google.com/macros/s/AKfycbyXcYEa9BW0OLB9lw_gbn5RBGIeLoHeReIzRSAe8RxcWMCCJGiC_sy0XHOdekjMjBrT/exec";
+      // Request access (Dec 11): requests go to the CoBldr app, which saves them for Chris to approve in
+      // Admin -> Invites, the same as the form on app.cobldr.com. Form-encoded, so there's no CORS preflight.
+      var ENDPOINT = "https://app.cobldr.com/api/request-access";
 
-      var form = document.getElementById("waitlist");
+      var form = document.getElementById("request");
       var email = document.getElementById("email");
-      var answer = document.getElementById("answer");
       var button = form.querySelector("button");
       var statusEl = document.getElementById("status");
+      var thanks = document.getElementById("thanks");
 
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      // Where this signup came from, for the Sheet's Referrer column: the ?ref= tag from a shared link (e.g.
-      // cobldr.com/?ref=reddit-sideproject), then the page the visitor came from, if the browser says.
-      function source() {
-        var ref = (new URLSearchParams(window.location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 60);
-        return [ref, document.referrer].filter(Boolean).join(" · ");
+      function show(message) { statusEl.textContent = message; statusEl.className = message ? "status error" : "status"; }
+
+      function done(title, html) {
+        document.getElementById("thanks-title").textContent = title;
+        document.getElementById("thanks-text").innerHTML = html;
+        form.hidden = true;
+        statusEl.textContent = "";
+        thanks.hidden = false;
       }
 
-      function show(message, kind) {
-        statusEl.textContent = message;
-        statusEl.className = "status " + kind;
+      function escape(text) {
+        var d = document.createElement("div"); d.textContent = text; return d.innerHTML;
       }
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
+        if (!email.checkValidity()) { show("Enter a valid email address."); email.focus(); return; }
 
-        // Bots fill in the hidden field; quietly pretend it worked.
-        if (form.website.value) {
-          show("Thanks! You're on the list.", "success");
-          return;
-        }
-        if (!email.checkValidity()) {
-          show("Please enter a valid email address.", "error");
-          email.focus();
-          return;
-        }
-
+        var data = new URLSearchParams(new FormData(form));
+        var address = email.value.trim();
         button.disabled = true;
-        button.textContent = "Joining…";
-        show("", "");
+        button.textContent = "Sending…";
+        show("");
 
-        // Form-encoded body keeps this a "simple" request, so the browser sends it without a CORS preflight.
-        var data = new URLSearchParams();
-        data.append("email", email.value.trim());
-        data.append("answer", answer.value.trim());
-        data.append("source", source());
-
-        // One automatic retry after a short pause: a busy moment (many signups at once) usually clears in a second.
-        function send(attemptsLeft) {
-          return fetch(ENDPOINT, { method: "POST", body: data })
-            .then(function (response) { return response.json(); })
-            .then(function (body) {
-              if (body.result !== "success") throw new Error(body.message || "rejected");
-            })
-            .catch(function (error) {
-              if (attemptsLeft < 1 || error.message === "invalid email") throw error;
-              return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () { return send(attemptsLeft - 1); });
-            });
-        }
-
-        send(1)
-          .then(function () {
-            form.reset();
-            show("Thanks! You're on the list. We'll email you when we launch.", "success");
+        fetch(ENDPOINT, { method: "POST", body: data })
+          .then(function (response) { return response.json(); })
+          .then(function (body) {
+            if (body.status === "requested") {
+              done("Thanks! Your request is in", "We'll email <b>" + escape(address) + "</b> once you're approved, usually within a day. Then sign in with the link or code, no password.");
+            } else if (body.status === "member") {
+              done("You're already in!", '<a class="inline" href="https://app.cobldr.com/sign-in">Sign in at app.cobldr.com</a> with <b>' + escape(address) + "</b>. No password, just a link or code by email.");
+            } else {
+              throw new Error(body.message || "Something went wrong. Please try again.");
+            }
           })
-          .catch(function () {
-            show("Something went wrong. Please try again in a moment.", "error");
+          .catch(function (error) {
+            show(error && error.message && error.message !== "Failed to fetch" ? error.message : "Something went wrong. Please try again in a moment.");
           })
           .finally(function () {
             button.disabled = false;
-            button.textContent = "Join the waitlist";
+            button.innerHTML = "Request access &rarr;";
           });
       });
     })();

@@ -1,4 +1,8 @@
-# Waitlist → Google Sheet
+# Waitlist → Google Sheet (retired Dec 11, 2026)
+
+**Retired.** cobldr.com now asks people to request access, and the form posts to `app.cobldr.com/api/request-access`,
+so requests land in Admin → Invites on the app. This script and its Sheet are kept for the past signups only. The
+Apps Script deployment can be turned off in Apps Script → Deploy → Manage deployments.
 
 `waitlist.gs` receives signups from the form on `index.html` and adds each one as a row in a Google Sheet.
 
