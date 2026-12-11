@@ -135,6 +135,8 @@
     .hero > div { display: grid; }
     .hero .badge { justify-self: center; }
     .hero .lede { margin-left: auto; margin-right: auto; }
+    /* The form and thanks card sit in the middle, like app.cobldr.com; their contents stay left-aligned. */
+    .hero #request, .hero .thanks { justify-self: center; width: 100%; }
     @media (min-width: 1280px) { .hero { padding: 7rem 1rem 8rem; } }
     .badge {
       display: inline-block;
