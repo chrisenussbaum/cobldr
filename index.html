@@ -86,34 +86,37 @@
       min-height: 100vh;
     }
 
-    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    /* Header (Dec 20): full width with a thin line underneath, 64px tall, the same as the app's SiteHeader. */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      width: 100%; max-width: 72rem; height: 4rem; margin: 0 auto; padding: 0 1rem; box-sizing: border-box;
+    }
     .signin {
-      display: inline-flex; align-items: center; height: 2.25rem; padding: 0 0.9rem;
-      font-size: 0.9rem; font-weight: 500; color: var(--text); text-decoration: none;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 0.6rem;
+      display: inline-flex; align-items: center; height: 2rem; padding: 0 0.75rem;
+      font-size: 0.875rem; font-weight: 500; color: var(--text); text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.625rem;
     }
     .signin:hover { border-color: var(--accent); }
     .signin:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
-    header, footer {
-      width: 100%;
-      max-width: 64rem;
-      margin: 0 auto;
-      padding: 1.5rem 1rem;
-    }
     .logo {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.625rem;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.125rem;
       letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
     }
     .logo-mark {
       display: block;
-      width: 2.15rem;
-      height: 1.8rem;
+      width: 2rem;
+      height: 1.75rem;
       background: var(--text);
       -webkit-mask: url("/branding/logo-mark.png") center / contain no-repeat;
       mask: url("/branding/logo-mark.png") center / contain no-repeat;
@@ -127,40 +130,42 @@
     .hero {
       position: relative;
       width: 100%;
-      max-width: 40rem;
+      max-width: 36rem;
       margin: 0 auto;
       padding: 2.5rem 1rem 3rem;
+      box-sizing: border-box;
     }
     .hero .badge, .hero h1, .hero .lede { text-align: center; }
-    .hero > div { display: grid; }
+    .hero > div { display: grid; gap: 1.5rem; }
     .hero .badge { justify-self: center; }
     .hero .lede { margin-left: auto; margin-right: auto; }
     /* The form and thanks card sit in the middle, like app.cobldr.com; their contents stay left-aligned. */
     .hero #request, .hero .thanks { justify-self: center; width: 100%; }
-    @media (min-width: 1280px) { .hero { padding: 7rem 1rem 8rem; } }
+    @media (min-width: 640px) { .hero { padding-top: 3.5rem; } }
+    @media (min-width: 1280px) { .hero { padding: 9rem 1rem; } }
     .badge {
       display: inline-block;
-      padding: 0.3rem 0.8rem;
+      padding: 0.1875rem 0.625rem;
+      line-height: 1rem;
       border-radius: 999px;
       background: var(--tint);
       color: var(--tint-text);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      margin-bottom: 1.5rem;
     }
     h1 {
-      font-size: clamp(2.25rem, 6vw, 3.4rem);
+      font-size: 2.25rem;
       line-height: 1.08;
-      letter-spacing: -0.035em;
-      margin: 0 0 1.25rem;
+      letter-spacing: -0.025em;
+      margin: 0;
       font-weight: 700;
     }
+    @media (min-width: 640px) { h1 { font-size: 3rem; } }
     .lede {
-      font-size: 1.1rem;
-      line-height: 1.6;
+      font-size: 1.125rem;
+      line-height: 1.625;
       color: var(--muted);
-      margin: 0 0 2rem;
-      max-width: 32rem;
+      margin: 0;
     }
     a.inline { color: var(--link); font-weight: 500; text-decoration: none; }
     a.inline:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -207,8 +212,9 @@
 
     /* How it works */
     .how { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 5rem; }
-    .eyebrow { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--link); }
-    .how h2 { margin: 0 0 2rem; font-size: clamp(1.5rem, 3.5vw, 1.875rem); line-height: 1.2; letter-spacing: -0.025em; }
+    .eyebrow { margin: 0 0 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--link); }
+    .how h2 { margin: 0 0 2rem; font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.025em; }
+    @media (min-width: 640px) { .how h2 { font-size: 1.875rem; line-height: 2.25rem; } }
     .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
     @media (min-width: 640px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
     .step { display: grid; align-content: start; gap: 0.75rem; }
@@ -220,15 +226,15 @@
     .blocks .blue { background: var(--block-blue); }
     .blocks .purple { background: var(--accent); }
     .step .n { font-size: 0.75rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .step h3 { margin: 0; font-size: 1rem; letter-spacing: -0.01em; }
-    .step p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
-    .how .more { margin: 1.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+    .step h3 { margin: 0; font-size: 1rem; line-height: 1.5rem; letter-spacing: -0.01em; }
+    .step p { margin: 0; font-size: 0.875rem; line-height: 1.625; color: var(--muted); }
+    .how .more { margin: 1.5rem 0 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); }
 
     form {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      max-width: 30rem;
+      max-width: 28rem;
       text-align: left;
     }
     .form-row {
@@ -255,15 +261,15 @@
     .segments label { cursor: pointer; border-radius: 999px; }
     .segments input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .segments span.pill {
-      display: inline-flex; padding: 0.25rem 0.75rem; font-size: 0.875rem; border-radius: 999px;
+      display: inline-flex; align-items: center; height: 1.875rem; box-sizing: border-box; padding: 0 0.75rem; font-size: 0.875rem; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--border); transition: border-color 0.15s, background 0.15s;
     }
     .segments label:hover span.pill { border-color: var(--accent); }
     .segments input:checked + span.pill { background: var(--tint); color: var(--tint-text); border-color: transparent; font-weight: 500; }
     .segments input:focus-visible + span.pill { box-shadow: 0 0 0 3px var(--glow); }
     input.note {
-      height: 2.5rem; padding: 0 1rem; font: inherit; font-size: 0.95rem; color: var(--text);
-      background: var(--surface); border: 1px solid var(--border); border-radius: 0.6rem; outline: none;
+      height: 2.5rem; padding: 0 0.75rem; font: inherit; font-size: 1rem; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.625rem; outline: none;
     }
     input.note::placeholder { color: var(--muted); }
     input.note:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
@@ -278,14 +284,14 @@
     input[type="email"], textarea {
       flex: 1;
       min-width: 0;
-      height: 3rem;
-      padding: 0 1rem;
+      height: 2.5rem;
+      padding: 0 0.75rem;
       font: inherit;
       font-size: 1rem;
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 0.6rem;
+      border-radius: 0.625rem;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -312,7 +318,7 @@
       color: var(--accent-text);
       background: var(--accent);
       border: 0;
-      border-radius: 0.6rem;
+      border-radius: 0.625rem;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s;
@@ -325,25 +331,36 @@
       margin: 0.75rem 0 0;
       font-size: 0.95rem;
     }
+    .status:empty { display: none; }
     .status.success { color: var(--success); }
     .status.error { color: var(--error); }
     .fineprint {
       text-align: center;
-      margin-top: 0.5rem;
-      font-size: 0.85rem;
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
       color: var(--muted);
     }
+    .privacy-note { margin: 0; font-size: 0.75rem; line-height: 1rem; color: var(--muted); }
+    .privacy-note a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+    .privacy-note a:hover { color: var(--text); }
+    .nowrap { white-space: nowrap; }
+    @media (min-width: 768px) { input[type="email"], input.note { font-size: 0.875rem; } }
 
     .footer-link { color: inherit; text-decoration: none; }
     .footer-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
     footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem;
+      width: 100%; max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem; box-sizing: border-box;
       color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
+      font-size: 0.75rem;
+      line-height: 1rem;
       border-top: 1px solid var(--border);
     }
+    footer p { margin: 0; }
+    footer nav { display: flex; gap: 1rem; }
 
-    @media (max-width: 480px) {
+    @media (max-width: 639px) {
       .form-row { flex-direction: column; }
       input[type="email"] { flex: none; width: 100%; }
       button { width: 100%; }
@@ -352,11 +369,13 @@
 </head>
 <body>
   <header>
-    <a class="logo" href="/" aria-label="CoBldr home">
-      <span class="logo-mark" aria-hidden="true"></span>
-      CoBldr
-    </a>
-    <a class="signin" href="https://app.cobldr.com/sign-in">Sign in</a>
+    <div class="header-inner">
+      <a class="logo" href="/" aria-label="CoBldr home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        CoBldr
+      </a>
+      <a class="signin" href="https://app.cobldr.com/sign-in">Sign in</a>
+    </div>
   </header>
 
   <main>
@@ -366,7 +385,7 @@
         <div class="pcard s2"><small>Music</small><p>Small bands spend weeks emailing venues just to book one gig.</p><div class="by"><span class="avatar">PS<img src="/people/priya.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Priya</b> is looking for Design</span></div></div>
         <div class="pcard s3"><small>Food</small><p>Backyard gardeners grow more than they can eat, and the extra goes to waste.</p><div class="by"><span class="avatar">MR<img src="/people/maya.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Maya</b> is looking for Engineering</span></div></div>
         <div class="pcard s4"><small>Health</small><p>Families caring for an aging parent juggle appointments across a dozen group texts.</p><div class="by"><span class="avatar">GL<img src="/people/grace.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Grace</b> is looking for Design</span></div></div>
-        <div class="pcard s5"><small>Education</small><p>Students can&rsquo;t tell which campus clubs are still active, so good ones fade out.</p><div class="by"><span class="avatar">MT<img src="/people/marcus.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Marcus</b> is looking for Marketing</span></div></div>
+        <div class="pcard s5"><small>Education</small><p>Students can't tell which campus clubs are still active, so good ones fade out.</p><div class="by"><span class="avatar">MT<img src="/people/marcus.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Marcus</b> is looking for Marketing</span></div></div>
         <div class="pcard s6"><small>Work</small><p>Freelancers chase late invoices on their own, one awkward email at a time.</p><div class="by"><span class="avatar">AN<img src="/people/aisha.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Aisha</b> is looking for Engineering</span></div></div>
       </div>
       <section class="hero">
@@ -396,6 +415,7 @@
               <label for="website">Leave this empty</label>
               <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
             </div>
+            <p class="privacy-note">We only use your email to answer your request. <a href="https://app.cobldr.com/privacy">Privacy Policy</a></p>
           </form>
           <div id="thanks" class="thanks" role="status" hidden>
             <span class="blocks" aria-hidden="true"><i class="coral"></i><i class="blue"></i><i class="open"></i></span>
@@ -403,8 +423,7 @@
             <p id="thanks-text"></p>
           </div>
           <p id="status" class="status" role="alert" aria-live="polite"></p>
-          <p class="fineprint">Free, and no password. We review requests within a day. <a class="inline" href="https://app.cobldr.com/sign-in">Already a member? Sign in</a></p>
-          <p class="fineprint">We only use your email to answer your request. <a class="inline" href="https://app.cobldr.com/privacy">Privacy Policy</a></p>
+          <p class="fineprint">Free, and no password. We review requests within a day. <a class="inline nowrap" href="https://app.cobldr.com/sign-in">Already a member? Sign in</a></p>
         </div>
 
       </section>
@@ -414,13 +433,13 @@
         <div class="pcard"><small>Music</small><p>Small bands spend weeks emailing venues just to book one gig.</p><div class="by"><span class="avatar">PS<img src="/people/priya.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Priya</b> is looking for Design</span></div></div>
         <div class="pcard"><small>Food</small><p>Backyard gardeners grow more than they can eat, and the extra goes to waste.</p><div class="by"><span class="avatar">MR<img src="/people/maya.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Maya</b> is looking for Engineering</span></div></div>
         <div class="pcard"><small>Health</small><p>Families caring for an aging parent juggle appointments across a dozen group texts.</p><div class="by"><span class="avatar">GL<img src="/people/grace.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Grace</b> is looking for Design</span></div></div>
-        <div class="pcard"><small>Education</small><p>Students can&rsquo;t tell which campus clubs are still active, so good ones fade out.</p><div class="by"><span class="avatar">MT<img src="/people/marcus.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Marcus</b> is looking for Marketing</span></div></div>
+        <div class="pcard"><small>Education</small><p>Students can't tell which campus clubs are still active, so good ones fade out.</p><div class="by"><span class="avatar">MT<img src="/people/marcus.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Marcus</b> is looking for Marketing</span></div></div>
         <div class="pcard"><small>Work</small><p>Freelancers chase late invoices on their own, one awkward email at a time.</p><div class="by"><span class="avatar">AN<img src="/people/aisha.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Aisha</b> is looking for Engineering</span></div></div>
         <div class="pcard"><small>Sports</small><p>Youth soccer coaches sort out games, rides and snack duty over endless email chains.</p><div class="by"><span class="avatar">TG<img src="/people/tomas.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Tomas</b> is looking for Engineering</span></div></div>
         <div class="pcard"><small>Music</small><p>Small bands spend weeks emailing venues just to book one gig.</p><div class="by"><span class="avatar">PS<img src="/people/priya.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Priya</b> is looking for Design</span></div></div>
         <div class="pcard"><small>Food</small><p>Backyard gardeners grow more than they can eat, and the extra goes to waste.</p><div class="by"><span class="avatar">MR<img src="/people/maya.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Maya</b> is looking for Engineering</span></div></div>
         <div class="pcard"><small>Health</small><p>Families caring for an aging parent juggle appointments across a dozen group texts.</p><div class="by"><span class="avatar">GL<img src="/people/grace.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Grace</b> is looking for Design</span></div></div>
-        <div class="pcard"><small>Education</small><p>Students can&rsquo;t tell which campus clubs are still active, so good ones fade out.</p><div class="by"><span class="avatar">MT<img src="/people/marcus.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Marcus</b> is looking for Marketing</span></div></div>
+        <div class="pcard"><small>Education</small><p>Students can't tell which campus clubs are still active, so good ones fade out.</p><div class="by"><span class="avatar">MT<img src="/people/marcus.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Marcus</b> is looking for Marketing</span></div></div>
         <div class="pcard"><small>Work</small><p>Freelancers chase late invoices on their own, one awkward email at a time.</p><div class="by"><span class="avatar">AN<img src="/people/aisha.jpg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Aisha</b> is looking for Engineering</span></div></div>
         </div>
       </div>
@@ -451,7 +470,12 @@
   </main>
 
   <footer>
-    &copy; <span id="year">2026</span> CoBldr · <a class="footer-link" href="https://app.cobldr.com/stages">Stage guide</a> · <a class="footer-link" href="https://app.cobldr.com/privacy">Privacy</a> · <a class="footer-link" href="https://app.cobldr.com/terms">Terms</a>
+    <p>CoBldr · Build with people who care about the problem.</p>
+    <nav aria-label="Footer">
+      <a class="footer-link" href="https://app.cobldr.com/stages">Stage guide</a>
+      <a class="footer-link" href="https://app.cobldr.com/privacy">Privacy</a>
+      <a class="footer-link" href="https://app.cobldr.com/terms">Terms</a>
+    </nav>
   </footer>
 
   <script>
@@ -466,7 +490,6 @@
       var statusEl = document.getElementById("status");
       var thanks = document.getElementById("thanks");
 
-      document.getElementById("year").textContent = new Date().getFullYear();
 
       function show(message) { statusEl.textContent = message; statusEl.className = message ? "status error" : "status"; }
 
