@@ -378,6 +378,25 @@
       input[type="email"] { flex: none; width: 100%; }
       button { width: 100%; }
     }
+    /* Tap targets (Dec 20), the same as app.cobldr.com: on touch screens every link, button and pill gets an
+       invisible tap area at least 44px square (Apple's minimum), centered on it and drawn behind its own content,
+       so nothing looks different. Links inside a sentence are left alone, as the accessibility standard allows. */
+    @media (pointer: coarse) {
+      :where(a[href], button, label:has(> input[type="radio"], > input[type="checkbox"])):not(:where(p) *) {
+        position: relative;
+        isolation: isolate;
+      }
+      :where(a[href], button, label:has(> input[type="radio"], > input[type="checkbox"])):not(:where(p) *)::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: max(100%, 2.75rem);
+        height: max(100%, 2.75rem);
+        transform: translate(-50%, -50%);
+        z-index: -1;
+      }
+    }
   </style>
 </head>
 <body>
