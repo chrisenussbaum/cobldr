@@ -47,6 +47,7 @@
       --tint: #f1eafb;
       --tint-text: #5a28ad;
       --shadow: rgba(15, 17, 21, 0.08);
+      --card-shadow: rgba(15, 17, 21, 0.05);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -68,6 +69,7 @@
         --tint: #2a1c47;
         --tint-text: #dccaff;
         --shadow: rgba(0, 0, 0, 0.35);
+        --card-shadow: rgba(243, 244, 246, 0.05);
       }
     }
 
@@ -98,7 +100,7 @@
     }
     .signin {
       display: inline-flex; align-items: center; height: 2rem; padding: 0 0.75rem;
-      font-size: 0.875rem; font-weight: 500; color: var(--text); text-decoration: none;
+      font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: var(--text); text-decoration: none;
       background: var(--surface); border: 1px solid var(--border); border-radius: 0.625rem;
     }
     .signin:hover { border-color: var(--accent); }
@@ -109,7 +111,8 @@
       gap: 0.625rem;
       font-weight: 700;
       font-size: 1.125rem;
-      letter-spacing: -0.02em;
+      line-height: 1.75rem;
+      letter-spacing: -0.025em;
       color: var(--text);
       text-decoration: none;
     }
@@ -168,18 +171,20 @@
       margin: 0;
     }
     a.inline { color: var(--link); font-weight: 500; text-decoration: none; }
+    a.arrow-link { display: inline-flex; align-items: center; gap: 0.25rem; }
+    a.arrow-link svg { flex-shrink: 0; }
     a.inline:hover { text-decoration: underline; text-underline-offset: 4px; }
 
     /* Sample problems (made-up people, photos from Unsplash: see people/CREDITS.md). Same six as the app. */
     .pcard {
       display: grid; gap: 0.75rem; width: 16rem; padding: 1rem;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem;
-      box-shadow: 0 10px 15px -3px var(--shadow), 0 4px 6px -4px var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.875rem;
+      box-shadow: 0 10px 15px -3px var(--card-shadow), 0 4px 6px -4px var(--card-shadow);
       text-align: left;
     }
-    .pcard small { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
-    .pcard p { margin: 0; border-left: 2px solid var(--accent); padding-left: 0.75rem; font-size: 0.875rem; line-height: 1.35; }
-    .pcard .by { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted); }
+    .pcard small { display: block; font-size: 0.75rem; line-height: 1rem; font-weight: 500; color: var(--muted); }
+    .pcard p { margin: 0; border-left: 2px solid var(--accent); padding-left: 0.75rem; font-size: 0.875rem; line-height: 1.375; }
+    .pcard .by { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; line-height: 1rem; color: var(--muted); }
     .pcard .by b { color: var(--text); font-weight: 500; }
     .avatar { position: relative; overflow: hidden; display: grid; place-items: center; flex-shrink: 0; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--chip); color: var(--chip-text); font-size: 0.625rem; font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
     .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -211,7 +216,8 @@
     @media (min-width: 1280px) { .problem-row { display: none; } }
 
     /* How it works */
-    .how { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 5rem; }
+    .how { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    @media (min-width: 640px) { .how { padding-bottom: 5rem; } }
     .eyebrow { margin: 0 0 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--link); }
     .how h2 { margin: 0 0 2rem; font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.025em; }
     @media (min-width: 640px) { .how h2 { font-size: 1.875rem; line-height: 2.25rem; } }
@@ -225,10 +231,10 @@
     .blocks .coral { background: var(--block-coral); }
     .blocks .blue { background: var(--block-blue); }
     .blocks .purple { background: var(--accent); }
-    .step .n { font-size: 0.75rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .step h3 { margin: 0; font-size: 1rem; line-height: 1.5rem; letter-spacing: -0.01em; }
+    .step .n { font-size: 0.75rem; line-height: 1rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .step h3 { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; letter-spacing: -0.025em; }
     .step p { margin: 0; font-size: 0.875rem; line-height: 1.625; color: var(--muted); }
-    .how .more { margin: 1.5rem 0 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); }
+    .how .more { margin: 2rem 0 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); }
 
     form {
       display: flex;
@@ -257,19 +263,20 @@
     form[hidden] { display: none; }
     .hp { position: absolute; left: -9999px; }
     .segments { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
-    .segments .lbl { font-size: 0.875rem; color: var(--muted); }
+    .segments .lbl { font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); }
     .segments label { cursor: pointer; border-radius: 999px; }
     .segments input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .segments span.pill {
-      display: inline-flex; align-items: center; height: 1.875rem; box-sizing: border-box; padding: 0 0.75rem; font-size: 0.875rem; border-radius: 999px;
+      display: inline-flex; align-items: center; height: 1.875rem; box-sizing: border-box; padding: 0 0.75rem; font-size: 0.875rem; line-height: 1.25rem; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--border); transition: border-color 0.15s, background 0.15s;
     }
     .segments label:hover span.pill { border-color: var(--accent); }
     .segments input:checked + span.pill { background: var(--tint); color: var(--tint-text); border-color: transparent; font-weight: 500; }
     .segments input:focus-visible + span.pill { box-shadow: 0 0 0 3px var(--glow); }
     input.note {
-      height: 2.5rem; padding: 0 0.75rem; font: inherit; font-size: 1rem; color: var(--text);
+      height: 3rem; padding: 0 0.875rem; font: inherit; font-size: 1rem; color: var(--text);
       background: var(--surface); border: 1px solid var(--border); border-radius: 0.625rem; outline: none;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
     input.note::placeholder { color: var(--muted); }
     input.note:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
@@ -284,14 +291,15 @@
     input[type="email"], textarea {
       flex: 1;
       min-width: 0;
-      height: 2.5rem;
-      padding: 0 0.75rem;
+      height: 3rem;
+      padding: 0 0.875rem;
       font: inherit;
       font-size: 1rem;
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 0.625rem;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -310,6 +318,10 @@
       box-shadow: 0 0 0 3px var(--glow);
     }
     button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
       height: 3rem;
       padding: 0 1.25rem;
       font: inherit;
@@ -323,6 +335,7 @@
       white-space: nowrap;
       transition: background 0.15s;
     }
+    button svg { width: 1rem; height: 1rem; flex-shrink: 0; }
     button:hover { background: var(--accent-hover); }
     button:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
     button:disabled { opacity: 0.7; cursor: progress; }
@@ -400,7 +413,7 @@
             <div class="form-row">
               <label class="visually-hidden" for="email">Email address</label>
               <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-              <button type="submit">Request access &rarr;</button>
+              <button type="submit">Request access <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             </div>
             <fieldset class="segments">
               <legend class="visually-hidden">I'm a</legend>
@@ -465,7 +478,7 @@
           <p>When a founder accepts, you're on the team together, with a team space and each other's best way to reach you.</p>
         </li>
       </ol>
-      <p class="more">New to building something? <a class="inline" href="https://app.cobldr.com/stages">See the six stages from problem to revenue &rarr;</a></p>
+      <p class="more">New to building something? <a class="inline arrow-link" href="https://app.cobldr.com/stages">See the six stages from problem to revenue <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
     </section>
   </main>
 
@@ -487,6 +500,7 @@
       var form = document.getElementById("request");
       var email = document.getElementById("email");
       var button = form.querySelector("button");
+      var idleLabel = button.innerHTML;
       var statusEl = document.getElementById("status");
       var thanks = document.getElementById("thanks");
 
@@ -531,7 +545,7 @@
           })
           .finally(function () {
             button.disabled = false;
-            button.innerHTML = "Request access &rarr;";
+            button.innerHTML = idleLabel;
           });
       });
     })();
